@@ -1,48 +1,56 @@
-const http=require('http');
+ const http=require('http');
 http.createServer((req,res)=>{
 res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});
 res.end(`<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <body style="margin:0;font-family:Arial;background:#102a12;color:white;padding:20px 14px;text-align:center">
 <h1 style="color:#ffcc00;margin:5px">KWASA Investments</h1>
-<p><b>Cheap Property Shares</b><br>R3 to R1,000 only. Simple. Checked.</p>
-<p style="font-size:13px">Prices checked 24 Dec 2026. Prices move, check before you buy. This is education, not financial advice.</p>
+<p><b>Cheap Property Shares</b><br>Simple. Checked. Winning strategies.</p>
 <div>
-<button class="f" onclick="show(1000)">All</button>
-<button class="f" onclick="show(10)">Under R10</button>
-<button class="f" onclick="show(50)">Under R50</button>
-<button class="f" onclick="show(200)">Under R200</button>
+<button class="f" onclick="cat(1)">Category 1<br>R3 - R1,000 FREE</button>
+<button class="f" onclick="cat(2)">Category 2 🔒<br>R1,000 - R10,000</button>
 </div>
 <div id="list" style="max-width:520px;margin:auto;text-align:left"></div>
-<div class="card"><h3>Winning Rules</h3>
-1. Spread money in 5 to 10 shares, not 1<br>
-2. Buy small every month<br>
-3. Reinvest dividends<br>
-4. Hold for years, not days</div>
+<p style="font-size:12px">Prices checked 24 Dec 2026, prices move. Education only, not financial advice. Winning strategies, not guaranteed profit.</p>
 <style>
-.f{background:#ffcc00;border:0;padding:11px 14px;margin:4px;border-radius:20px;font-weight:bold}
-.card{background:white;color:black;border-radius:18px;padding:16px;margin:14px auto;max-width:520px;text-align:left}
-.badge{float:right;padding:6px 10px;border-radius:15px;color:white;font-weight:bold}
-.green{background:#00a651}.yellow{background:#e6a700}
+.f{background:#ffcc00;border:0;padding:12px;margin:4px;border-radius:18px;font-weight:bold}
+.card{background:white;color:black;border-radius:18px;padding:16px;margin:14px auto;max-width:520px}
+.badge{float:right;padding:6px 10px;border-radius:15px;color:white;font-weight:bold;background:#00a651}
+.yellow{background:#e6a700}
 .price{font-size:28px;font-weight:bold}
-.trade{display:block;text-align:center;background:#00c853;color:white;text-decoration:none;padding:14px;border-radius:25px;font-weight:bold;margin-top:12px}
+.trade{display:block;text-align:center;background:#00c853;color:white;text-decoration:none;padding:14px;border-radius:25px;font-weight:bold;margin-top:10px}
+.satrix{background:#7b1fa2}
+.lock{filter:blur(5px);opacity:.6}
 </style>
 <script>
+let trades=+localStorage.getItem('kwasaTrades')||0;
 let shares=[
-{name:"Redefine Properties",code:"RDF",price:5.98,yield:"8.2%",score:"green",label:"GOOD",why:"Big REIT, pays dividend, price below building value"},
-{name:"Dipula Properties",code:"DIB",price:7.45,yield:"Pays dividend",score:"yellow",label:"CAREFUL",why:"Township and rural malls, smaller than Redefine"},
-{name:"Spear REIT",code:"SEA",price:13.49,yield:"About 6.7%",score:"green",label:"GOOD",why:"Western Cape property, buildings mostly full, low debt"},
-{name:"Growthpoint",code:"GRT",price:16.28,yield:"8.3%",score:"green",label:"GOOD",why:"Biggest property company in SA, pays dividend"},
-{name:"Vukile Property",code:"VKE",price:24.91,yield:"About 5.7%",score:"green",label:"GOOD",why:"Big shopping centres in SA and Spain"},
-{name:"Fortress REIT B",code:"FFB",price:25.54,yield:"7.0%",score:"yellow",label:"CAREFUL",why:"Warehouses and malls, check dividend rules first"},
-{name:"Hyprop",code:"HYP",price:56.46,yield:"6.2%",score:"green",label:"GOOD",why:"Big malls like Canal Walk and Rosebank Mall"}
+{name:"Satrix Property ETF",code:"STXPRO",price:14.34,yield:"5.5%",label:"EASIEST",why:"ONE buy = all big property companies together. Best for beginners.",link:"https://www.satrixnow.co.za",btn:"Open Trade on SatrixNOW",cls:"satrix"},
+{name:"Redefine Properties",code:"RDF",price:5.98,yield:"8.2%",label:"GOOD",why:"Big REIT, pays dividend",link:"https://www.easyequities.co.za",btn:"Open Trade on EasyEquities",cls:""},
+{name:"Dipula Properties",code:"DIB",price:7.45,yield:"Pays dividend",label:"CAREFUL",why:"Township and rural malls",link:"https://www.easyequities.co.za",btn:"Open Trade on EasyEquities",cls:""},
+{name:"Spear REIT",code:"SEA",price:13.49,yield:"6.7%",label:"GOOD",why:"Western Cape property, low debt",link:"https://www.easyequities.co.za",btn:"Open Trade on EasyEquities",cls:""},
+{name:"Growthpoint",code:"GRT",price:16.28,yield:"8.3%",label:"GOOD",why:"Biggest property company in SA",link:"https://www.easyequities.co.za",btn:"Open Trade on EasyEquities",cls:""},
+{name:"Vukile Property",code:"VKE",price:24.91,yield:"5.7%",label:"GOOD",why:"Big shopping centres SA and Spain",link:"https://www.easyequities.co.za",btn:"Open Trade on EasyEquities",cls:""},
+{name:"Hyprop",code:"HYP",price:56.46,yield:"6.2%",label:"GOOD",why:"Canal Walk, Rosebank Mall",link:"https://www.easyequities.co.za",btn:"Open Trade on EasyEquities",cls:""}
 ];
-function show(max){
-let html="";
-shares.filter(s=>s.price<=max).forEach(s=>{
-html+='<div class="card"><span class="badge '+s.score+'">'+s.label+'</span><h3>'+s.name+' ('+s.code+')</h3><div class="price">R'+s.price.toFixed(2)+'</div><p>Dividend: <b>'+s.yield+'</b><br>'+s.why+'</p><p>With R100 you get about <b>'+(100/s.price).toFixed(1)+' shares</b></p><a class="trade" target="_blank" href="https://www.easyequities.co.za">Open Trade on EasyEquities</a></div>';
-});
-list.innerHTML=html;
+function countTrade(e){
+trades++;localStorage.setItem('kwasaTrades',trades);
+if(trades>50){e.preventDefault();alert('You used your 50 free trades. Join Silver Medal R25/month for unlimited Category 1 trades.');cat(1);}
 }
-show(1000);
+function card(s){
+let left=Math.max(0,50-trades);
+let btn=trades>50?'🔒 Join Silver Medal R25/month':s.btn;
+return '<div class="card"><span class="badge '+(s.label=="CAREFUL"?"yellow":"")+'">'+s.label+'</span><h3>'+s.name+' ('+s.code+')</h3><div class="price">R'+s.price.toFixed(2)+'</div><p>Dividend: <b>'+s.yield+'</b><br>'+s.why+'</p><p>With R100 = about <b>'+(100/s.price).toFixed(1)+' shares</b><br>Free trades left: <b>'+left+' / 50</b></p><a class="trade '+s.cls+'" target="_blank" onclick="countTrade(event)" href="'+s.link+'">'+btn+'</a></div>';
+}
+function cat(n){
+if(n==1){
+list.innerHTML='<h2 style="text-align:center">Category 1: First 50 Trades FREE</h2>'+shares.map(card).join('')+
+'<div class="card"><h3>🥈 Silver Medal R25/month</h3><p>First 50 Category 1 trades are FREE. After 50, Silver gives you unlimited Category 1 trades.</p><a class="trade" href="#">Join Silver Medal R25</a></div>'+
+'<div class="card"><h3>🏅 Winning Medal R50/month</h3><p>Monthly buy list, dividend calendar, score alerts, R100 plan, private WhatsApp group.</p><p><b>Referral Points:</b> Bring 2 paying people = 10 points<br>Bring 10 paying people = 50 points = <b>R50</b></p><a class="trade" href="#">Join Winning Medal R50</a></div>';
+}else{
+list.innerHTML='<h2 style="text-align:center">Category 2: 🔒 Medal Only</h2><div class="lock">'+shares.slice(0,3).map(card).join('')+'</div>'+
+'<div class="card"><h3>🏅 Winning Medal Builder R95/month</h3><p>Unlock the R1,000 to R10,000 strategy: full list, how to split your money, dividend calendar, score alerts.</p><p><b>Referral Points:</b> Bring 10 paying people = 200 points = <b>R200</b></p><a class="trade" href="#">Join Winning Medal R95 to Unlock</a></div>';
+}
+}
+cat(1);
 </script></body>`);
 }).listen(process.env.PORT||3000);
