@@ -41,8 +41,8 @@ We took a decision to come together and lift each other up.
 We have seen all nations working together, we also stand together.<br><br>
 <b>Target 2031: Our investment will start booming.</b><br>
 <b>Isu 2031: Utshalomali lwethu luqale ukukhula kakhulu.</b></div>
-<p>KZN people only / Abantu baseKZN kuphela</p>
-<input id="fullname" placeholder="Your name / Igama lakho" class="i">
+<p>Nguni nations in one cell</p>
+<input people="fullname" placeholder="Your name / Igama lakho" class="i">
 <input id="phone" placeholder="Phone number / Inombolo yocingo" class="i">
 <input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="4-digit PIN / I-PIN yezinombolo ezi-4" class="i">
 <input id="town" placeholder="Your town in KZN / Idolobha lakho eKZN" class="i">
