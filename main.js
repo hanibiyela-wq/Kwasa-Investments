@@ -40,5 +40,20 @@ let shares=[
 {name:"Redefine Properties",code:"RDF",price:5.98,yield:"8.2%",label:"GOOD",why:"Big REIT, pays dividend",link:"https://www.easyequities.co.za",btn:"Open Trade on EasyEquities",cls:""},
 {name:"Dipula Properties",code:"DIB",price:7.45,yield:"Pays dividend",label:"CAREFUL",why:"Township and rural malls",link:"https://www.easyequities.co.za",btn:"Open Trade on EasyEquities",cls:""},
 {name:"Spear REIT",code:"SEA",price:13.49,yield:"6.7%",label:"GOOD",why:"Western Cape property, low debt",link:"https://www.easyequities.co.za",btn:"Open Trade on EasyEquities",cls:""},
-{name:"Growthpoint",code:"GRT",price:16.28,yield:"8.
- 
+{name:"Growthpoint",code:"GRT",price:16.28,yield:"8.3%",label:"GOOD",why:"Biggest property company in SA",link:"https://www.easyequities.co.za",btn:"Open Trade on EasyEquities",cls:""},
+{name:"Vukile Property",code:"VKE",price:24.91,yield:"5.7%",label:"GOOD",why:"Big shopping centres SA and Spain",link:"https://www.easyequities.co.za",btn:"Open Trade on EasyEquities",cls:""},
+{name:"Hyprop",code:"HYP",price:56.46,yield:"6.2%",label:"GOOD",why:"Canal Walk, Rosebank Mall",link:"https://www.easyequities.co.za",btn:"Open Trade on EasyEquities",cls:""}];
+function countTrade(e){trades++;localStorage.setItem('kwasaTrades',trades);if(trades>50){e.preventDefault();alert('You used your 50 free trades. Join Silver Medal R25/month.');}}
+function card(s){let left=Math.max(0,50-trades);return '<div class="card"><span class="badge '+(s.label=="CAREFUL"?"yellow":"")+'">'+s.label+'</span><h3>'+s.name+' ('+s.code+')</h3><div class="price">R'+s.price.toFixed(2)+'</div><p>Dividend: <b>'+s.yield+'</b><br>'+s.why+'</p><p>With R100 = about <b>'+(100/s.price).toFixed(1)+' shares</b><br>Free trades left: <b>'+left+' / 50</b></p><a class="trade '+s.cls+'" target="_blank" onclick="countTrade(event)" href="'+s.link+'">'+s.btn+'</a></div>';}
+function groups(){return '<div class="card"><h3>🏅 Winning Medal WhatsApp</h3><p>Admin approves after payment.</p><a class="trade wa" target="_blank" href="'+winWA+'">Join Winning Medal</a></div><div class="card"><h3>💰 R6.8k Investment Group</h3><p>Admin approves members only.</p><a class="trade wa" target="_blank" href="'+group68WA+'">Join R6.8k Group</a></div>';}
+function cat(n){if(n==1)list.innerHTML='<h2 style="text-align:center">🏠 Category 1: 50 Trades FREE</h2>'+shares.map(card).join('');else list.innerHTML='<h2 style="text-align:center">🔒 Category 2: Medal Only</h2><div class="lock">'+shares.slice(0,3).map(card).join('')+'</div>'+groups();list.scrollIntoView({behavior:"smooth"});}
+function plan(p){let x={
+silver:'<div class="card"><h3>🥈 Silver Medal R25/month</h3><p>Unlimited Category 1 trades after your 50 free trades.</p></div>',
+winning:'<div class="card"><h3>🏅 Winning Medal R50/month</h3><p>Monthly buy list, dividend calendar, score alerts, R100 plan, private WhatsApp group.</p><p><b>Referral:</b> Bring 10 paying people = 50 points = <b>R50</b></p></div>'+groups(),
+builder:'<div class="card"><h3>👑 Builder R95/month</h3><p>Unlock Category 2: R1,000 to R10,000 strategy, full list, dividend calendar, score alerts.</p><p><b>Referral:</b> Bring 10 paying people = 200 points = <b>R200</b></p></div>'+groups(),
+group:'<div class="card"><h3>💰 R6.8k Group</h3><p>R6,800 per year investment group.</p></div>'+groups(),
+whatsapp:groups()};
+list.innerHTML=x[p];list.scrollIntoView({behavior:"smooth"});}
+cat(1);
+</script></body>`);
+}).listen(process.env.PORT||3000);
