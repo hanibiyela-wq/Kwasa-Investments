@@ -3,7 +3,7 @@ http.createServer((req,res)=>{
 res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});
 res.end(`<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <body style="margin:0;font-family:Arial;background:#102a12;color:white;padding:20px 14px;text-align:center">
-<h1 style="color:#ffcc00;margin:5px">KWASA Investments</h1>
+<h1 style="color:#ffcc00;margin:5px">SUNrise6 Investments</h1>
 <p><b>Cheap Property Shares</b><br>Simple. Checked. Winning strategies.</p>
 <div>
 <button class="f" onclick="cat(1)">Category 1<br>R3 - R1,000 FREE</button>
