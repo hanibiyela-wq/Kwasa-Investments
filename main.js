@@ -1,4 +1,4 @@
- const http=require('http');
+const http=require('http');
 http.createServer((req,res)=>{
 res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});
 res.end(`<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -18,11 +18,14 @@ res.end(`<meta charset="utf-8"><meta name="viewport" content="width=device-width
 .yellow{background:#e6a700}
 .price{font-size:28px;font-weight:bold}
 .trade{display:block;text-align:center;background:#00c853;color:white;text-decoration:none;padding:14px;border-radius:25px;font-weight:bold;margin-top:10px}
+.wa{background:#25D366}
 .satrix{background:#7b1fa2}
 .lock{filter:blur(5px);opacity:.6}
 </style>
 <script>
 let trades=+localStorage.getItem('kwasaTrades')||0;
+let winWA="https://chat.whatsapp.com/L41iO6GvlfgCFVD7gRKST4";
+let group68WA="https://chat.whatsapp.com/HJXVAy3UlWtDxkq4iAAtiV";
 let shares=[
 {name:"Satrix Property ETF",code:"STXPRO",price:14.34,yield:"5.5%",label:"EASIEST",why:"ONE buy = all big property companies together. Best for beginners.",link:"https://www.satrixnow.co.za",btn:"Open Trade on SatrixNOW",cls:"satrix"},
 {name:"Redefine Properties",code:"RDF",price:5.98,yield:"8.2%",label:"GOOD",why:"Big REIT, pays dividend",link:"https://www.easyequities.co.za",btn:"Open Trade on EasyEquities",cls:""},
@@ -41,14 +44,18 @@ let left=Math.max(0,50-trades);
 let btn=trades>50?'🔒 Join Silver Medal R25/month':s.btn;
 return '<div class="card"><span class="badge '+(s.label=="CAREFUL"?"yellow":"")+'">'+s.label+'</span><h3>'+s.name+' ('+s.code+')</h3><div class="price">R'+s.price.toFixed(2)+'</div><p>Dividend: <b>'+s.yield+'</b><br>'+s.why+'</p><p>With R100 = about <b>'+(100/s.price).toFixed(1)+' shares</b><br>Free trades left: <b>'+left+' / 50</b></p><a class="trade '+s.cls+'" target="_blank" onclick="countTrade(event)" href="'+s.link+'">'+btn+'</a></div>';
 }
+function groups(){
+return '<div class="card"><h3>🏅 Winning Medal WhatsApp Group</h3><p>For Winning Medal R50 and Builder R95 members. Request to join, admin approves after payment.</p><a class="trade wa" target="_blank" href="'+winWA+'">Join Winning Medal on WhatsApp</a></div>'+
+'<div class="card"><h3>💰 R6.8k Investment Group</h3><p>R6,800 per year investment group. Request to join, admin approves members only.</p><a class="trade wa" target="_blank" href="'+group68WA+'">Join R6.8k Group on WhatsApp</a></div>';
+}
 function cat(n){
 if(n==1){
 list.innerHTML='<h2 style="text-align:center">Category 1: First 50 Trades FREE</h2>'+shares.map(card).join('')+
 '<div class="card"><h3>🥈 Silver Medal R25/month</h3><p>First 50 Category 1 trades are FREE. After 50, Silver gives you unlimited Category 1 trades.</p><a class="trade" href="#">Join Silver Medal R25</a></div>'+
-'<div class="card"><h3>🏅 Winning Medal R50/month</h3><p>Monthly buy list, dividend calendar, score alerts, R100 plan, private WhatsApp group.</p><p><b>Referral Points:</b> Bring 2 paying people = 10 points<br>Bring 10 paying people = 50 points = <b>R50</b></p><a class="trade" href="#">Join Winning Medal R50</a></div>';
+'<div class="card"><h3>🏅 Winning Medal R50/month</h3><p>Monthly buy list, dividend calendar, score alerts, R100 plan, private WhatsApp group.</p><p><b>Referral Points:</b> Bring 2 paying people = 10 points<br>Bring 10 paying people = 50 points = <b>R50</b></p></div>'+groups();
 }else{
 list.innerHTML='<h2 style="text-align:center">Category 2: 🔒 Medal Only</h2><div class="lock">'+shares.slice(0,3).map(card).join('')+'</div>'+
-'<div class="card"><h3>🏅 Winning Medal Builder R95/month</h3><p>Unlock the R1,000 to R10,000 strategy: full list, how to split your money, dividend calendar, score alerts.</p><p><b>Referral Points:</b> Bring 10 paying people = 200 points = <b>R200</b></p><a class="trade" href="#">Join Winning Medal R95 to Unlock</a></div>';
+'<div class="card"><h3>🏅 Winning Medal Builder R95/month</h3><p>Unlock the R1,000 to R10,000 strategy: full list, how to split your money, dividend calendar, score alerts.</p><p><b>Referral Points:</b> Bring 10 paying people = 200 points = <b>R200</b></p></div>'+groups();
 }
 }
 cat(1);
