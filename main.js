@@ -1,11 +1,17 @@
+
 const http=require('http');
 http.createServer((req,res)=>{
+if(req.url=='/manifest.json'){res.writeHead(200,{'Content-Type':'application/json'});return res.end(JSON.stringify({name:"KWASA Investments",short_name:"KWASA",start_url:"/",display:"standalone",background_color:"#102a12",theme_color:"#102a12",icons:[{src:"/icon.svg",sizes:"512x512",type:"image/svg+xml",purpose:"any"}]}));}
+if(req.url=='/icon.svg'){res.writeHead(200,{'Content-Type':'image/svg+xml'});return res.end('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="90" fill="#102a12"/><text x="256" y="300" font-size="190" font-family="Arial" font-weight="bold" fill="#ffcc00" text-anchor="middle">K</text><text x="256" y="390" font-size="54" font-family="Arial" font-weight="bold" fill="white" text-anchor="middle">KWASA</text></svg>');}
 res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});
 res.end(`<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#102a12">
+<link rel="icon" href="/icon.svg"><link rel="apple-touch-icon" href="/icon.svg">
 <body style="margin:0;font-family:Arial;background:#102a12;color:white;padding:20px 14px 90px">
 <div style="max-width:520px;margin:auto">
 <h1 style="color:#ffcc00;text-align:center;margin:5px">KWASA Investments</h1>
 <p style="text-align:center">Simple. Checked. Winning strategies.</p>
+<button id="installBtn" class="trade" style="display:none;background:#ffcc00;color:#102a12" onclick="installApp()">📱 Install KWASA App</button>
 <div id="page"></div>
 <p style="font-size:12px;text-align:center">Prices 28 Dec 2026, prices move. Education only, not financial advice.</p>
 </div>
@@ -31,6 +37,9 @@ nav button{background:none;border:0;font-weight:bold;color:#102a12;font-size:13p
 input,select{width:100%;padding:13px;margin:7px 0;border:1px solid #ccc;border-radius:12px;font-size:16px;box-sizing:border-box}
 </style>
 <script>
+let installEvent;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e;installBtn.style.display='block';});
+function installApp(){if(installEvent)installEvent.prompt();else alert('Tap browser menu ⋮ then Add to Home screen / Install app');}
 let satrix="https://www.satrixnow.co.za/Account/SignIn";
 let easy="https://www.easyequities.co.za";
 let winWA="https://chat.whatsapp.com/L41iO6GvlfgCFVD7gRKST4";
